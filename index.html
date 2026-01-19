@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SR OTC DOWNLOAD</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* Design Protection - Black & Gold Theme */
+        body {
+            background-color: #000000;
+            color: #D4AF37;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .download-card {
+            background: #111111;
+            padding: 40px;
+            border-radius: 20px;
+            border: 2px solid #D4AF37;
+            text-align: center;
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.3);
+            max-width: 350px;
+            width: 90%;
+        }
+
+        .app-icon {
+            font-size: 60px;
+            color: #D4AF37;
+            margin-bottom: 20px;
+            filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.5));
+        }
+
+        h1 {
+            font-size: 22px;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+        }
+
+        .version-text {
+            font-size: 14px;
+            color: #888;
+            margin-bottom: 25px;
+        }
+
+        /* Download Button */
+        .download-btn {
+            background: linear-gradient(45deg, #BF953F, #FCF6BA, #B38728, #FBF5B7, #AA771C);
+            color: #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 15px;
+            border-radius: 50px;
+            font-weight: bold;
+            text-decoration: none;
+            font-size: 18px;
+            transition: 0.3s;
+            border: none;
+            cursor: pointer;
+            margin-bottom: 15px;
+            width: 100%;
+        }
+
+        .download-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.6);
+        }
+
+        /* Telegram Button */
+        .telegram-btn {
+            background: transparent;
+            color: #0088cc;
+            border: 1px solid #0088cc;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 12px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.3s;
+            width: 100%;
+        }
+
+        .telegram-btn:hover {
+            background: #0088cc;
+            color: #fff;
+        }
+
+        /* Update Status Logic */
+        #update-status {
+            margin-top: 15px;
+            font-size: 12px;
+            font-weight: bold;
+            display: none; 
+        }
+
+        .blink {
+            animation: blinker 1.5s linear infinite;
+            color: #ff4444;
+        }
+
+        @keyframes blinker {
+            50% { opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="download-card">
+        <div class="app-icon">
+            <i class="fas fa-file-download"></i>
+        </div>
+        
+        <h1>SR OTC APP DOWNLOAD 👇</h1>
+        <div class="version-text">Version 1.0.0 (SR OTC ONLY)</div>
+
+        <a href="https://pub-4ffc0bca097b47c6a0812ced64826af6.r2.dev/SR%20OTC.apk" class="download-btn" id="mainDownload">
+            <i class="fas fa-cloud-download-alt"></i> Download Now
+        </a>
+
+        <a href="https://t.me/srotcpremium" target="_blank" class="telegram-btn">
+            <i class="fab fa-telegram-plane"></i> Join Telegram Group
+        </a>
+
+        <div id="update-status" class="blink">
+            <i class="fas fa-exclamation-circle"></i> নতুন আপডেট পাওয়া গেছে! 
+        </div>
+
+        <p style="font-size: 10px; color: #555; margin-top: 20px;">Safe & Secure Download</p>
+    </div>
+
+    <script>
+        const appSettings = {
+            currentVersion: "1.0.0",
+            serverVersion: "1.0.0" // Change this to e.g., "1.1.0" to show the update alert
+        };
+
+        function initUpdateSystem() {
+            if (appSettings.serverVersion > appSettings.currentVersion) {
+                document.getElementById('update-status').style.display = 'block';
+            }
+        }
+
+        window.onload = function() {
+            initUpdateSystem();
+        };
+
+        // Optional alert logic
+        document.getElementById('mainDownload').onclick = function() {
+            console.log("Download started...");
+        };
+    </script>
+
+</body>
+</html>
